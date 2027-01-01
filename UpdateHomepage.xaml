@@ -11,10 +11,12 @@ xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2">
 <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="{DynamicResource ColorBrush1}"/></Style>
 <Style TargetType="FlowDocument"><Setter Property="FontFamily" Value="Microsoft YaHei UI"/><Setter Property="FontSize" Value="14"/><Setter Property="TextAlignment" Value="Left"/><Setter Property="Foreground" Value="{DynamicResource ColorBrush1}"/></Style>
 <Style TargetType="FlowDocumentScrollViewer"><Setter Property="IsSelectionEnabled" Value="False"/><Setter Property="VerticalScrollBarVisibility" Value="Hidden"/><Setter Property="Margin" Value="0"/></Style>
+<Style x:Key="H3" TargetType="Paragraph"><Setter Property="FontSize" Value="18"/><Setter Property="Margin" Value="0,10,0,3"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="{DynamicResource ColorBrush4}"/></Style>
+<sys:String   x:Key="GithubIcon">
+M512 42.666667A464.64 464.64 0 0 0 42.666667 502.186667 460.373333 460.373333 0 0 0 363.52 938.666667c23.466667 4.266667 32-9.813333 32-22.186667v-78.08c-130.56 27.733333-158.293333-61.44-158.293333-61.44a122.026667 122.026667 0 0 0-52.053334-67.413333c-42.666667-28.16 3.413333-27.733333 3.413334-27.733334a98.56 98.56 0 0 1 71.68 47.36 101.12 101.12 0 0 0 136.533333 37.973334 99.413333 99.413333 0 0 1 29.866667-61.44c-104.106667-11.52-213.333333-50.773333-213.333334-226.986667a177.066667 177.066667 0 0 1 47.36-124.16 161.28 161.28 0 0 1 4.693334-121.173333s39.68-12.373333 128 46.933333a455.68 455.68 0 0 1 234.666666 0c89.6-59.306667 128-46.933333 128-46.933333a161.28 161.28 0 0 1 4.693334 121.173333A177.066667 177.066667 0 0 1 810.666667 477.866667c0 176.64-110.08 215.466667-213.333334 226.986666a106.666667 106.666667 0 0 1 32 85.333334v125.866666c0 14.933333 8.533333 26.88 32 22.186667A460.8 460.8 0 0 0 981.333333 502.186667 464.64 464.64 0 0 0 512 42.666667</sys:String>
 <Style x:Key="ContentStack" TargetType="StackPanel"><Setter Property="Margin" Value="20,40,20,20"/></Style>
-<Style x:Key="InnerImage" TargetType="Image"><Setter Property="MaxHeight" Value="500"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
-<Style x:Key="Hr" TargetType="Section"><Setter Property="Margin" Value="0,4,0,0"/><Setter Property="BorderThickness" Value="0,1.5,0,0"/><Setter Property="BorderBrush" Value="{StaticResource ColorBrush4}"/><Setter Property="FontSize" Value="4"/></Style>
-<Style x:Key="VersionImageBorder" TargetType="Border"><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="BorderThickness" Value="4"/><Setter Property="VerticalAlignment" Value="Top"/><Setter Property="BorderBrush" Value="{DynamicResource ColorBrush3}"/><Setter Property="CornerRadius" Value="7"/></Style>
+<Style x:Key="Card" TargetType="local:MyCard"><Setter Property="Margin" Value="0,5"/></Style>
+<Style x:Key="Lp" TargetType="Paragraph"><Setter Property="LineHeight" Value="16"/><Setter Property="TextIndent" Value="0"/></Style>
 <ControlTemplate  x:Key="Separator" TargetType="ContentControl">
   <Grid Margin="0,10">
     <Grid.ColumnDefinitions>
@@ -27,20 +29,18 @@ xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2">
     <Line X1="0" X2="100" Stroke="{DynamicResource ColorBrush4}" StrokeThickness="1.5" HorizontalAlignment="Center" Stretch="Fill" Grid.Column="2" />
   </Grid>
 </ControlTemplate>
-<Style x:Key="H3" TargetType="Paragraph"><Setter Property="FontSize" Value="18"/><Setter Property="Margin" Value="0,10,0,3"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="{DynamicResource ColorBrush4}"/></Style>
-<sys:String   x:Key="GithubIcon">
-M512 42.666667A464.64 464.64 0 0 0 42.666667 502.186667 460.373333 460.373333 0 0 0 363.52 938.666667c23.466667 4.266667 32-9.813333 32-22.186667v-78.08c-130.56 27.733333-158.293333-61.44-158.293333-61.44a122.026667 122.026667 0 0 0-52.053334-67.413333c-42.666667-28.16 3.413333-27.733333 3.413334-27.733334a98.56 98.56 0 0 1 71.68 47.36 101.12 101.12 0 0 0 136.533333 37.973334 99.413333 99.413333 0 0 1 29.866667-61.44c-104.106667-11.52-213.333333-50.773333-213.333334-226.986667a177.066667 177.066667 0 0 1 47.36-124.16 161.28 161.28 0 0 1 4.693334-121.173333s39.68-12.373333 128 46.933333a455.68 455.68 0 0 1 234.666666 0c89.6-59.306667 128-46.933333 128-46.933333a161.28 161.28 0 0 1 4.693334 121.173333A177.066667 177.066667 0 0 1 810.666667 477.866667c0 176.64-110.08 215.466667-213.333334 226.986666a106.666667 106.666667 0 0 1 32 85.333334v125.866666c0 14.933333 8.533333 26.88 32 22.186667A460.8 460.8 0 0 0 981.333333 502.186667 464.64 464.64 0 0 0 512 42.666667</sys:String>
-<Style x:Key="Lp" TargetType="Paragraph"><Setter Property="LineHeight" Value="16"/><Setter Property="TextIndent" Value="0"/></Style>
-<Style x:Key="Card" TargetType="local:MyCard"><Setter Property="Margin" Value="0,5"/></Style>
+<Style x:Key="InnerImage" TargetType="Image"><Setter Property="MaxHeight" Value="500"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
+<Style x:Key="VersionImageBorder" TargetType="Border"><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="BorderThickness" Value="4"/><Setter Property="VerticalAlignment" Value="Top"/><Setter Property="BorderBrush" Value="{DynamicResource ColorBrush3}"/><Setter Property="CornerRadius" Value="7"/></Style>
+<Style x:Key="Hr" TargetType="Section"><Setter Property="Margin" Value="0,4,0,0"/><Setter Property="BorderThickness" Value="0,1.5,0,0"/><Setter Property="BorderBrush" Value="{StaticResource ColorBrush4}"/><Setter Property="FontSize" Value="4"/></Style>
 
 </StackPanel.Resources>
-<local:MyCard Title="📰 2.99.2.0" CanSwap="True" IsSwapped="False" Style="{StaticResource Card}" >
+<local:MyCard Title="📰 2.100.0.0" CanSwap="True" IsSwapped="False" Style="{StaticResource Card}" >
 <StackPanel Style="{StaticResource ContentStack}">
 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-20,0,0">
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,10">
         <TextBlock Text="PCL 新闻速报" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource ColorBrush3}" HorizontalAlignment="Center" />
         <Border Background="{DynamicResource ColorBrush4}" Opacity="0.8" CornerRadius="3" Padding="6,2" HorizontalAlignment="Center" Margin="0,5,0,0">
-            <TextBlock Text="PCL 现更新至2.99.2.0" FontSize="16" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+            <TextBlock Text="PCL 现更新至2.100.0.0" FontSize="16" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
         </Border>
     </StackPanel>
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,6,8,2">
@@ -53,12 +53,12 @@ M512 42.666667A464.64 464.64 0 0 0 42.666667 502.186667 460.373333 460.373333 0 
         <Path Margin="4,0" Width="14" Height="14" Fill="{DynamicResource ColorBrush4}"
               Stretch="Uniform"
               Data="M716.4 110.137c0-18.753-14.72-33.473-33.472-33.473-18.753 0-33.473 14.72-33.473 33.473v33.473h66.993v-33.473zm-334.87 0c0-18.753-14.72-33.473-33.473-33.473s-33.52 14.72-33.52 33.473v33.473h66.993v-33.473zm468.81 33.52H716.4v100.465c0 18.753-14.72 33.473-33.472 33.473a33.145 33.145 0 01-33.473-33.473V143.657H381.53v100.465c0 18.753-14.72 33.473-33.473 33.473a33.145 33.145 0 01-33.473-33.473V143.657H180.6A134.314 134.314 0 0046.66 277.595v535.756A134.314 134.314 0 00180.6 947.289h669.74a134.36 134.36 0 00133.94-133.938V277.595a134.314 134.314 0 00-133.94-133.938zm33.473 267.877H147.126a33.145 33.145 0 01-33.473-33.473c0-18.752 14.72-33.473 33.473-33.473h736.687c18.752 0 33.472 14.72 33.472 33.473a33.145 33.145 0 01-33.472 33.473z"/>
-        <TextBlock FontSize="13" Foreground="{DynamicResource ColorBrush3}" Margin="0,4,3,0">2026-12-20 09:15:13+00:00</TextBlock>
+        <TextBlock FontSize="13" Foreground="{DynamicResource ColorBrush3}" Margin="0,4,3,0">2026-12-31 21:00:35+00:00</TextBlock>
         <Path Margin="7,0,4,0" Width="14" Height="14" Fill="{DynamicResource ColorBrush4}"
               Stretch="Uniform"
               Data="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
         <Border CornerRadius="4" Background="{DynamicResource ColorBrush6}" Margin="2">
-            <local:MyTextButton Margin="4,1" EventType="打开网页" EventData="https://github.com/Hex-Dragon/PCL2/releases/tag/2.99.2.0">原更新日志</local:MyTextButton>
+            <local:MyTextButton Margin="4,1" EventType="打开网页" EventData="https://github.com/Hex-Dragon/PCL2/releases/tag/2.100.0.0">原更新日志</local:MyTextButton>
         </Border>
         <Path Margin="7,0,4,-1" Width="14" Height="14" Fill="{DynamicResource ColorBrush4}"
               Stretch="Uniform"
@@ -82,34 +82,56 @@ M512 42.666667A464.64 464.64 0 0 0 42.666667 502.186667 460.373333 460.373333 0 
 </StackPanel>
 <FlowDocumentScrollViewer >
 <FlowDocument>
-<Paragraph>按理来说这应该是 2.100.0.0，不过还是先把这个版本号留一留吧，万一哪天就活了呢……</Paragraph><Paragraph>总之，这里是地图下载和简介翻译！</Paragraph><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">社区资源下载优化</Paragraph><List>
-<ListItem><Paragraph Style="{StaticResource Lp}">新增地图下载（#135，@lihaoran0313）</Paragraph></ListItem>
-</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/3c505389-2f3f-4d04-89dd-5ab87baf7e0c"/></BlockUIContainer><List>
-<ListItem><Paragraph Style="{StaticResource Lp}">Mod、整合包等社区资源的简介会自动翻译成中文（#2819，@gousiter682，API @z0z0r4）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">将鼠标指向简介可以查看双语对比</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">可以在【设置 → 其他 → 社区资源】中关闭自动翻译</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">感谢 @z0z0r4 提供的 MCIM 翻译服务！</Paragraph></ListItem>
-</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/8792dd90-3738-452e-8dcd-aea93121744b"/></BlockUIContainer><List>
-<ListItem><Paragraph Style="{StaticResource Lp}">焦点在搜索框时，允许按 Tab 切换到 MC 版本筛选框（#9191，@Howard302）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">更新 Mod 数据库</Paragraph></ListItem>
-</List><Paragraph Style="{StaticResource H3}">其他优化</Paragraph><List>
-<ListItem><Paragraph Style="{StaticResource Lp}">允许选中、复制弹窗中的文字（#1114，@zkitefly，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">安装整合包时，若版本名重复，会自动填写一个可用的新名称，例如 “Better MC (2)”（#9205，@Lin-Qiu33，PR @mihomoQ）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">安装 CurseForge 整合包时，询问是否下载可选文件的弹窗会显示实际文件名（#9374，@MuuuShin，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">允许同时安装相互兼容的 OptiFine 和 NeoForge（#9620，@lingyue1873，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">自动下载 Java 失败时会显示错误提示</Paragraph></ListItem>
-</List><Paragraph Style="{StaticResource H3}">Bug 修复</Paragraph><List>
-<ListItem><Paragraph Style="{StaticResource Lp}">部分 Mod 无法选择在哪个平台查看更新日志（#8284，@TatleCat，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">更新 PCL 会导致正在进行的下载任务中断（#8339，@HappyGost3510）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">在更新 Mod 期间切换版本，更新完成后可能会将当前版本的 Mod 列表替换为上一个版本的 Mod 列表（#8855，@CXKPTSB，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">mods 文件夹中存在超过 2 GB 的压缩包时，可能导致所有 Mod 都无法从 CurseForge 获取信息（#8976，@qianbimo）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">why?</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">Minecraft 崩溃后，点击 “查看输出” 可能导致 PCL 也崩溃（#9188，@Tommy-Good，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">以管理员身份运行 PCL 时，拖入完整路径达到 260 个字符的文件会错误地提示文件不存在（#9370，@4mkwbp6c42-coder，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">自动安装、修改版本时，选择部分 OptiFine 或 Forge 版本可能导致 PCL 崩溃（#9620，@lingyue1873，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">无法下载部分 ID 为八位数的 CurseForge 文件（#9626，@NoWordz，PR @CerikoSky）</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">切换版本后，可能会按照之前的 MC 版本检查 Mod 更新</Paragraph></ListItem>
-<ListItem><Paragraph Style="{StaticResource Lp}">从其他下载源下载资源时，也会错误地在下载地址中添加 Modrinth 的统计参数</Paragraph></ListItem>
+<Paragraph Style="{StaticResource H3}">MC 下载限制</Paragraph><Paragraph>在 PCL 登录过正版账号后，即可正常下载 MC、安装整合包！</Paragraph><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">资源一键安装</Paragraph><Paragraph>在 Mod 下载页面，点击右侧的大按钮就能一键安装 / 更新！（#2420、#5272，@Chiloven945、@Structuretxwd）
+- 点击其他地方会进入现在的详情页面（从详情页面下载时暂不支持这些新功能）</Paragraph><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/02ccd4d1-395f-4dbb-8ebd-ef2bbe24696b"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">一键安装时，会列出未安装的前置 Mod，且会一并自动下载</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">这一并解决了此前无法按单个版本确认前置的问题（#6498，@shenbimicro233）</Paragraph></ListItem>
+</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/2104a595-84de-471a-9602-b64d679da479"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">会以 “安装”、“更新”、“已安装”、“已禁用” 区分 Mod 状态，见图片右侧（#2494，@XTDPotato）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">因此，你再也不会重复下载同一个 Mod 了！</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">点击 “更新” 可以一键更新，更新后会显示 “已安装”</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">点击 “已安装” 可以降级 Mod 版本（#6618，@naiyang921）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">点击 “已禁用” 可以启用这个 Mod</Paragraph></ListItem>
+</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/f1f0bf65-522c-40d4-a106-b955e74081af"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">下载资源包、光影时，会一键下载到对应的文件夹</Paragraph></ListItem>
+</List><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">社区资源下载 V2</Paragraph><Paragraph>不仅如此，我们把资源下载页全都重做了一遍！</Paragraph><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/48d9af38-e73f-47f7-bf35-bbb6c73ba9db"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">允许多选 MC 版本、Mod 加载器、标签，会以 “或” 的逻辑生效（#2850，@Fish-LP）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">例如，同时勾选 NeoForge 和 Fabric，支持其中任意一个的 Mod 都会显示！</Paragraph></ListItem>
+</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/9b0f4447-a047-4e78-b7bf-63e5b6e67d1e"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">调整了图标、下载量、更新时间、标签等信息的显示方式</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">仅当 CurseForge 和 Modrinth 上的同名资源都被显示出来时，会在标签的末尾注明来源</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">输入名字或修改筛选条件后会自动重新搜索（#7222，@Braydenccc）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">修改了默认显示的版本列表，以符合近期最受欢迎的版本（#9668，@dze5223-alt）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">调整了 CurseForge 和 Modrinth 搜索结果混在一起时的排序</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">优化了加载进度显示</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">优化了没有搜索结果时的提示</Paragraph></ListItem>
+</List><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">其他优化</Paragraph><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">重做菜单 UI</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">调整卡片、按钮、侧栏和提示框的圆角、阴影和边框，把彩色背景稍微调淡了些</Paragraph></ListItem>
+</List><BlockUIContainer><local:MyImage Style="{StaticResource InnerImage}" Source="https://github.com/user-attachments/assets/cbe18b08-f744-4aea-8275-09fb6e5bc397"/></BlockUIContainer><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">补充了雪球大战活动中 4 件披风的中文名（#9681，@Hoicey522，PR @CerikoSky）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">为菜单添加了展开、收起动画</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">鼠标移到卡片上时，卡片的阴影不会再跟着变深了</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">重绘了多个图标</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">优化了不同系统缩放比例下，部分细线和图标的显示效果</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">更新赞助者名单，感谢大家的支持！We are back!</Paragraph></ListItem>
+</List><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">Bug 修复</Paragraph><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">网络缓存损坏或被占用时，可能反复报错，提示找不到 “System.Net.Http.Formatting.resources”（#8150，@Wonton5220）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">游戏重新创建窗口或隐藏旧窗口后，自定义窗口标题可能失效（#9482，@2124225596-cmd、#9676，@MCCFK，PR @CerikoSky）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">例如给 OptiFine 开抗锯齿，或使用部分版本的 NeoForge 时</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">修正微软账号登录失败提示中的错别字（#9573，PR @KeepIon）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">导出整合包时，即使取消勾选了 “TaCZ 枪包”，还是会导出部分自定义枪包（#9663，@congguohan-cyber，PR @congguohan-cyber）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">把地图下载的刷新图标转回来了（#9667，PR @BadGhost520）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">在 JVM 参数框里粘贴多行文字后，光标位置不对（#9680，@Miloscovo，PR @Miloscovo）</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">翻到下一页时，如果这一页的搜索结果在筛选、去重后一个都不剩，就只会显示上一页的最后一条结果</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">部分 Modrinth 项目改名后，PCL 可能无法通过旧名称获取项目信息</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">Mod 管理中，选中 Mod 后左边的蓝条可能只显示一部分</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">鼠标指向只露出一部分的下拉框条目时，滚动条会自行滚动</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">部分半透明的控件在播放动画时可能闪一下黑色</Paragraph></ListItem>
+</List><Section Style="{StaticResource Hr}"/><Paragraph Style="{StaticResource H3}">技术性更改</Paragraph><List>
+<ListItem><Paragraph Style="{StaticResource Lp}">首次识别大量本地 Mod 时，批量保存文件校验结果，减少读写次数</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">同时识别多个游戏版本里的 Mod 时，会合并各自的识别结果，避免后保存的缓存覆盖其他版本刚查到的信息</Paragraph></ListItem>
+<ListItem><Paragraph Style="{StaticResource Lp}">取消网络请求时，会一并取消仍在后台进行的请求</Paragraph></ListItem>
 </List>
 </FlowDocument>
 </FlowDocumentScrollViewer>
